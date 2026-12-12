@@ -1,142 +1,120 @@
 # 🌤️ Python Weather App
 
-A clean, real-time desktop weather application built with **Python**, **PyQt5**, and the **OpenWeatherMap API**. Enter any city name to instantly fetch live weather data — temperature, feels-like, humidity, and weather icons — all displayed in a stylish dark-gradient GUI.
+A clean, real-time desktop weather application built with **Python**, **PyQt5**, and the **OpenWeatherMap API**. Enter any city name to instantly fetch live weather data — temperature, feels-like temperature, humidity, wind speed, pressure, and local time — all displayed in a modern dark-gradient GUI.
 
 ---
 
-## 📸 Preview
+## ⬇️ Download for Windows (No Python Required)
 
-> A gradient-themed desktop window with live clock, city search input, and weather results (temperature, icon, description, humidity).
+Want to run the app directly without installing Python or dependencies?
+
+👉 **[Download WeatherApp.exe (v1.0.0)](https://github.com/Iamabhi315/weather-app/releases/tag/v1.0.0)**
+
+*(Note: On first launch, Windows SmartScreen may show a warning because the executable is unsigned. Click **More info → Run anyway** to launch.)*
 
 ---
 
 ## ✨ Features
 
-- 🌡️ **Live Temperature** — Current temp in °C
+- 🌡️ **Live Temperature** — Real-time temperature in °C
 - 🤔 **Feels Like** — Apparent temperature display
-- 💧 **Humidity** — Relative humidity percentage
-- 🖼️ **Weather Icon** — Fetched dynamically from OpenWeatherMap
-- 📝 **Weather Description** — e.g., "Broken clouds", "Light rain"
-- 🕒 **Live Clock** — Real-time date & time updated every second
-- 🎨 **Stylish UI** — Dark gradient background with modern PyQt5 widgets
+- 💧 **Humidity, Wind & Pressure** — Detailed atmospheric metrics
+- 🖼️ **Dynamic Weather Icons** — Fetched live from OpenWeatherMap
+- 📝 **Weather Condition** — Clear descriptions (e.g., *"Broken clouds"*, *"Light rain"*)
+- 🕒 **Live Local Clock** — Real-time date & time updated every second
+- ⚡ **Non-Blocking UI** — Uses `QThread` background workers so the interface stays smooth during API calls
+- 🖥️ **High-DPI Support** — Crisp scaling across modern Windows displays
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Component     | Technology                     |
-|---------------|-------------------------------|
-| Language      | Python 3.x                    |
-| GUI Framework | PyQt5                         |
-| HTTP Requests | `requests` library            |
-| Weather Data  | OpenWeatherMap API (Free Tier)|
+| Component     | Technology                      |
+|---------------|---------------------------------|
+| Language      | Python 3.11+                    |
+| GUI Framework | PyQt5                           |
+| HTTP Client   | `requests`                      |
+| Env Config    | `python-dotenv`                 |
+| Packaging     | PyInstaller                     |
+| Weather API   | OpenWeatherMap API (Free Tier)  |
 
 ---
 
-## 📦 Requirements
-
-Make sure you have **Python 3.7+** installed, then install the dependencies:
-
-```bash
-pip install PyQt5 requests
-```
-
----
-
-## 🚀 Getting Started
+## 🚀 Run from Source
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/weather-app.git
+git clone [https://github.com/Iamabhi315/weather-app.git](https://github.com/Iamabhi315/weather-app.git)
 cd weather-app
 ```
 
-### 2. Get Your API Key
-
-1. Visit [https://openweathermap.org/api](https://openweathermap.org/api)
-2. Sign up for a **free account**
-3. Navigate to **API Keys** in your dashboard
-4. Copy your API key
-
-### 3. Configure the API Key
-
-Open `weather_app.py` and replace the placeholder with your actual key:
-
-```python
-# Line 10 in weather_app.py
-API_KEY = "your_api_key_here"
-```
-
-> ⚠️ **Note:** New API keys may take **10–15 minutes** to activate after creation.
-
-### 4. Run the App
+### 2. Create a Virtual Environment & Install Dependencies
 
 ```bash
-python weather_app.py
+python -m venv venv
+# On Windows:
+venv\Scripts\activate
+
+pip install -r requirements.txt
+```
+
+### 3. Get & Configure Your API Key
+
+1. Sign up for a free account at [OpenWeatherMap](https://openweathermap.org/api) and copy your API key.
+2. Create a `.env` file in the root directory of the project:
+
+```env
+OPENWEATHER_API_KEY=your_actual_api_key_here
+```
+
+> ⚠️ **Note:** Newly generated OpenWeatherMap API keys can take **10–15 minutes** to activate.
+
+### 4. Run the Application
+
+```bash
+python app.py
 ```
 
 ---
 
-## 🖥️ Usage
+## 📦 Build Standalone `.exe` (Optional)
 
-1. Launch the app — a desktop window will open
-2. Type a **city name** in the input field (e.g., `Mumbai`, `London`, `New York`)
-3. Click **"Get Weather"**
-4. View the live weather data displayed on screen
+To package the application into a single Windows executable using PyInstaller:
+
+```bash
+pip install pyinstaller
+pyinstaller --noconfirm --onefile --windowed --name "WeatherApp" --add-data ".env;." app.py
+```
+
+The generated executable will be available at `dist/WeatherApp.exe`.
 
 ---
 
 ## 📁 Project Structure
 
-```
+```text
 weather-app/
 │
-├── weather_app.py       # Main application file
-├── weather_icon.png     # Window icon (optional)
+├── app.py               # Main PyQt5 application & API worker logic
+├── requirements.txt     # Python dependencies
+├── .gitignore           # Excludes .env, venv, and build artifacts
 └── README.md            # Project documentation
 ```
 
 ---
 
-## ⚙️ Configuration
+## 🔮 Future Improvements
 
-| Variable   | Location         | Description                          |
-|------------|------------------|--------------------------------------|
-| `API_KEY`  | `weather_app.py` | Your OpenWeatherMap API key          |
-| `units`    | API URL string   | Change to `imperial` for °F          |
-| Window Size| `self.resize()`  | Default is `400 x 700` px            |
-
----
-
-## 🐛 Known Issues / Limitations
-
-- ❌ No 5-day forecast (requires a paid/different API endpoint)
-- ❌ No auto-location detection (manual city input only)
-- ⚠️ Displays a generic error message on network failure — no detailed error logging
-- 🖼️ `weather_icon.png` must be present in the same directory for the window icon to show
-
----
-
-## 🔮 Possible Future Improvements
-
-- [ ] Add 5-day / 7-day forecast view
-- [ ] Auto-detect user location using IP geolocation
-- [ ] Toggle between °C and °F
-- [ ] Add wind speed and pressure data
-- [ ] Save last searched city
-- [ ] Add a search history dropdown
-- [ ] Dark/Light mode toggle
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+- [ ] 5-day / hourly weather forecast view
+- [ ] Auto-detect location via IP geolocation
+- [ ] Toggle between °C and °F units
+- [ ] Save last searched city and search history
+- [ ] Light / Dark theme switcher
 
 ---
 
 ## 🙋‍♂️ Author
 
-Made with ❤️ using Python & PyQt5.  
-Feel free to fork, star ⭐, and contribute!
+**Abhishek Kumar** ([@Iamabhi315](https://github.com/Iamabhi315))  
+Made with Python & PyQt5. Feel free to fork, star ⭐, and contribute!
