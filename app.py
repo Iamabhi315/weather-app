@@ -16,7 +16,12 @@ from PyQt5.QtCore import Qt, QTimer, QThread, pyqtSignal
 QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, True)
 QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps, True)
 
-load_dotenv()
+def get_base_path():
+    if getattr(sys, "frozen", False):
+        return sys._MEIPASS
+    return os.path.dirname(os.path.abspath(__file__))
+
+load_dotenv(os.path.join(get_base_path(), ".env"))
 API_KEY = os.getenv("OPENWEATHER_API_KEY")
 
 if not API_KEY:
