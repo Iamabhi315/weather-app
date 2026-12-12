@@ -5,8 +5,11 @@ A clean, real-time desktop weather application built with **Python**, **PyQt5**,
 ---
 ## 📸 Preview
 
-![Weather App Preview](assets/preview1.png)
-![Weather App Preview](assets/preview2.png)
+<p align="center">
+  <img src="assets/preview1.png" width="320" alt="Weather Results" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="assets/preview2.png" width="320" alt="Weather Results" />
+</p>
 
 > *Note: Take a screenshot of your running app (`Win + Shift + S`), save it as `assets/preview.png` in your project folder, and push it to GitHub so the image displays here.*
 
