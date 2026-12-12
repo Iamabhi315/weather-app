@@ -3,6 +3,14 @@
 A clean, real-time desktop weather application built with **Python**, **PyQt5**, and the **OpenWeatherMap API**. Enter any city name to instantly fetch live weather data — temperature, feels-like temperature, humidity, wind speed, pressure, and local time — all displayed in a modern dark-gradient GUI.
 
 ---
+## 📸 Preview
+
+![Weather App Preview](assets/preview1.png)
+![Weather App Preview](assets/preview2.png)
+
+> *Note: Take a screenshot of your running app (`Win + Shift + S`), save it as `assets/preview.png` in your project folder, and push it to GitHub so the image displays here.*
+
+---
 
 ## ⬇️ Download for Windows (No Python Required)
 
